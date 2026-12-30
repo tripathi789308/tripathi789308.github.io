@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shivam Tiwari</title>
+<meta name="description" content="Shivam Tiwari, backend engineer in Dubai and India. Payments and event-driven systems in Node.js, TypeScript, Go and Java.">
+<link rel="canonical" href="https://tripathi789308.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tripathi789308.github.io/">
+<meta property="og:title" content="Shivam Tiwari, backend engineer">
+<meta property="og:description" content="Payments and event-driven systems in Node.js, TypeScript, Go and Java. Based in Dubai and India.">
+<meta property="og:image" content="https://tripathi789308.github.io/shivam.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="shivam.jpg">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Palette taken from the portrait: white wall, beige blazer, blue T-shirt */
+:root{--white:#fff;--cream:#fbf7ee;--beige:#ece2d0;--sand:#d5c6ab;--ink:#241f18;--soft:#665c4d;--accent:#2559c9;--deep:#1c479f;--coin:#241f18;--line:#e4d9c5;--bad:#bf3326;
+--gut:max(6vw,20px);--air:clamp(110px,15vw,220px);--nav:64px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--white);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.big{font-family:Gabarito,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:700;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,5.4vw,68px)}
+h3{font-size:clamp(28px,3.1vw,42px)}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-decoration-color:var(--sand);text-decoration-thickness:2px;text-underline-offset:5px}
+a:hover{text-decoration-color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--deep)}
+.btn.alt{background:var(--beige);color:var(--ink)}.btn.alt:hover{background:var(--sand)}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+.links a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body id="top">
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:10;height:var(--nav);display:flex;gap:4px clamp(16px,3vw,40px);align-items:center;padding:0 var(--gut);transition:background .3s}
+nav.past{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+nav a{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a[aria-current]{color:var(--accent)}
+nav .me{margin-right:auto;font:700 21px Gabarito,sans-serif;opacity:0;visibility:hidden;transition:opacity .3s}nav.past .me{opacity:1;visibility:visible}
+nav .btn{min-height:40px;padding:0 20px}nav .btn:hover,nav .btn[aria-current]{color:#fff}
+@media(max-width:700px){nav .me{display:none}nav .btn{margin-left:auto}}
+</style>
+<nav aria-label="Main"><a class="me" href="#top">Shivam Tiwari</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a class="btn" href="#contact">Contact</a></nav>
+<style>
+.hero{position:relative;overflow:hidden;min-height:max(100svh,700px);max-height:1100px;display:flex;flex-direction:column;background:linear-gradient(var(--cream),var(--white) 70%)}
+.intro{position:relative;z-index:2;flex:1;margin-top:var(--nav);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 6vw;align-items:start;padding:clamp(16px,4vh,56px) var(--gut) 0;pointer-events:none}
+.intro a,.intro button{pointer-events:auto}
+.intro .big{font-size:clamp(25px,2.75vw,39px);font-weight:600;line-height:1.2;max-width:21em}
+.face{width:clamp(170px,21vw,290px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block;margin-right:3vw}
+#tip{margin-top:22px;min-height:5.2em;max-width:48ch;color:var(--soft)}
+#tip b{color:var(--ink)}
+.name{position:relative;padding:150px var(--gut) 0;font-size:14.05vw;font-weight:800;line-height:.8;white-space:nowrap;color:var(--ink);user-select:none}
+.name span{display:inline-block}
+.name i{display:inline-block;width:0;height:0}
+.floor{height:clamp(44px,8vh,84px);background:var(--beige);margin-top:0}
+.stage{position:absolute;inset:0;z-index:1;pointer-events:none}
+.tok{position:absolute;left:0;top:0;padding:0;border:0;background:var(--c);color:var(--g,#fff);display:grid;place-items:center;pointer-events:auto;cursor:grab;will-change:transform;box-shadow:inset 0 -.28em 0 rgba(0,0,0,.14);font:800 1em/1 Gabarito,sans-serif;touch-action:manipulation;visibility:hidden;user-select:none}
+.tok:active{cursor:grabbing}
+.tok svg{width:62%;height:62%;fill:currentColor;pointer-events:none}
+.tok.c{border-radius:50%}.tok.sq{border-radius:16%}.tok.pill{border-radius:99px}
+.tok.hex{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.tok.full svg{width:100%;height:100%}.tok.full{overflow:hidden;box-shadow:none}
+@media(max-width:820px){
+ .hero{max-height:none}
+ .name{font-size:27.5vw;line-height:.86;padding-top:130px}.name span{display:block}
+ .intro{gap:20px}.face{width:clamp(96px,25vw,190px);margin:0}
+ .intro .big{font-size:clamp(23px,4.4vw,34px)}
+ #tip{grid-column:1/-1}
+}
+@media(max-width:520px){.intro{grid-template-columns:minmax(0,1fr)}.face{order:-1;width:112px}}
+@media(max-width:520px){.name{padding-top:104px}#tip{margin-top:12px;min-height:4.8em}.face{width:96px}.intro{gap:14px}}
+</style>
+<header class="hero" id="hero">
+  <div class="intro">
+    <div>
+      <p class="big">Backend engineer in Dubai and India. I build payment and event-driven systems in Node.js, TypeScript, Go and Java.</p>
+      <p id="tip" aria-live="polite">These are the tools I’ve used over nearly five years. Click one to see where, or pick it up and throw it.</p>
+    </div>
+    <img class="face" id="face" src="shivam.jpg" width="512" height="512" alt="Shivam Tiwari, smiling, in clear glasses, a beige blazer and a blue T-shirt">
+  </div>
+  <h1 class="name" id="name" aria-label="Shivam Tiwari"><span aria-hidden="true">Shivam<i></i></span> <span aria-hidden="true">Tiwari<i></i></span></h1>
+  <div class="floor" id="floor"></div>
+  <div class="stage" id="stage"></div>
+</header>
+<style>
+/* each job has its own colour; the menu takes the colour of the section under it */
+[data-tone]{color:var(--ink)}
+[data-tone=green]{--cream:#faf8f0;--beige:#e9e4d3;--sand:#cfc7ad;--line:#e0dac6;--accent:#0f6049;--deep:#0a4635;--ink:#1b241f;--coin:#1b241f}
+[data-tone=red]{--cream:#fcf7f1;--beige:#f1e4d7;--sand:#dcc6b1;--line:#e9dac9;--accent:#8c1c3f;--deep:#68122d;--ink:#2a1a1c;--coin:#2a1a1c}
+[data-tone=navy]{--cream:#fcf8ee;--beige:#f1e6cf;--sand:#dfcda6;--line:#e9dcc0;--accent:#1f3468;--deep:#15244a;--ink:#171d2e;--coin:#f2a81d;--hot:#f2a81d}
+.proj .links a,#more .links a{text-decoration-color:var(--hot);text-decoration-thickness:3px}
+.proj .btn.alt{background:var(--hot)}.proj .btn.alt:hover{background:#dd9510}
+nav a{transition:color .3s,background .3s}
+/* a scene is tall; its .pin stays on screen while you scroll through its steps */
+.scene{position:relative;height:calc(var(--n,4)*70vh + 100vh)}
+.pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:var(--bg);display:grid;padding:var(--nav) var(--gut) 0}
+.w{--bg:var(--white);--fl:var(--beige)}.c{--bg:var(--cream);--fl:var(--beige)}.b{--bg:var(--beige);--fl:var(--sand)}
+.scene{background:var(--fl)}.proj{background:var(--bg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.steps{list-style:none;margin:0;padding:0;display:grid}
+.steps li{grid-area:1/1;align-self:center;will-change:transform,opacity}
+.steps li+li{opacity:0;visibility:hidden}
+.steps b{display:block;font:700 clamp(28px,3.35vw,54px)/1.1 Gabarito,sans-serif;text-wrap:balance}
+.steps .lead{font-size:clamp(38px,5.4vw,86px);line-height:1}
+.steps span{display:block;margin-top:22px;font-size:clamp(17px,1.45vw,22px);line-height:1.5;color:var(--soft);max-width:34em}
+.we{grid-column:1/-1;z-index:2;max-width:none;padding-top:clamp(10px,2.6vh,30px);font:700 clamp(30px,4vw,60px)/1.05 Gabarito,sans-serif}
+.job .pin{grid-template:auto auto minmax(0,1fr) auto/minmax(0,5fr) minmax(0,6fr);column-gap:5vw}
+.job header{grid-column:1/-1;padding-top:clamp(4px,1.2vh,14px);z-index:2;display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline}
+.job h3{font-size:clamp(24px,2.2vw,34px)}.job header p{color:var(--soft);max-width:none}
+.job .steps,.job .art{padding-bottom:calc(min(82px,max(44px,5.6vw)) + 14px);z-index:2;pointer-events:none}
+.job .steps a{pointer-events:auto}
+.art{display:grid;min-height:0}.art[data-scene=bizcuit]>svg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.art>svg{width:100%;height:100%;max-height:70vh;margin:auto;overflow:hidden;display:block}
+.job .floor{grid-column:1/-1;margin:0 calc(var(--gut)*-1);padding:0 var(--gut);display:flex;align-items:center;background:var(--fl);font-weight:600;height:clamp(48px,8vh,76px)}
+.stage{position:absolute;inset:0;z-index:1;pointer-events:none}
+.tok.pale{box-shadow:inset 0 0 0 2px var(--sand),inset 0 -.28em 0 rgba(0,0,0,.1)}.tok.pale.full{box-shadow:none}
+.art text{font:600 17px "Instrument Sans",sans-serif;fill:var(--ink)}
+.art text[fill="#fff"]{fill:#fff}
+.art .dim{fill:var(--soft);font-weight:500}.art .lg{font:800 40px Gabarito}.art .eur{font:800 36px Gabarito}
+.lab circle{fill:#fff;stroke:var(--sand)}.lab .on circle{fill:var(--accent);stroke:var(--accent)}.lab text{opacity:.55}.lab .on text{opacity:1}
+.n rect{fill:#fff;stroke:var(--accent)}.n path{stroke:var(--accent)}.n text,.map text,.err text,.dep text,.refs text{font-size:14px}.n.run rect{fill:var(--accent)}.n.run path{stroke:#fff}.n.bad rect{stroke:var(--bad);fill:#fdf0ee}.n.bad path{stroke:var(--bad)}
+.map circle{fill:#fff;stroke:var(--accent);stroke-width:2.5}.art .x{font:500 13px ui-monospace,Menlo,Consolas,monospace}
+.sv rect{fill:#fff}.sv circle{fill:var(--sand)}.sv.l rect{fill:var(--accent)}.sv.l circle{fill:#fff}.sv.l text{fill:#fff}
+.art .cost{font:800 84px Gabarito}.art .stock{font:800 46px Gabarito}.art .addt,.card text{font-size:16px}
+.proj .pin{grid-template:auto auto minmax(0,1fr)/minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,3.4vh,44px) 5vw;padding-bottom:clamp(20px,4vh,44px)}
+.proj h3{font-size:clamp(32px,4vw,60px)}.proj .links{margin-top:14px}
+.proj .steps b{font-size:clamp(23px,2.5vw,38px);line-height:1.16;font-weight:600}.proj .steps li{align-self:start}
+.proj .steps{min-height:clamp(112px,15vh,150px)}
+.proj header,.proj .steps,.work{position:relative;z-index:2}.proj .steps,.proj .rx,.proj .board{pointer-events:none}
+.work{grid-column:1/-1;align-self:center;min-height:0;transform-origin:50% 100%}
+@media(max-width:820px){
+ .job .pin{grid-template:auto auto minmax(0,1.05fr) minmax(0,1fr) auto/minmax(0,1fr);row-gap:10px}
+ .we{padding-top:4px;font-size:clamp(25px,6vw,44px)}.job header{padding-top:0}
+ .job .art{order:0;padding:0}.job .steps{order:1}.job .floor{order:2}.job .steps li{align-self:start}
+ .art>svg{max-height:none}.steps .lead{font-size:clamp(34px,9.4vw,64px)}.steps b{font-size:clamp(24px,5.4vw,40px)}.steps span{margin-top:12px;font-size:clamp(15.500px,2.6vw,20px);line-height:1.4}
+ .art text{font-size:19px}.job header p{font-size:15px;line-height:1.35}.job .floor{font-size:14px;line-height:1.3}
+ .proj .pin{grid-template:auto auto auto minmax(0,1fr)/minmax(0,1fr);gap:clamp(8px,1.6vh,16px);padding-bottom:12px}.proj .steps{min-height:84px}.proj .steps b{font-size:clamp(20px,3.6vw,30px)}
+ .proj .links{margin-top:0}.proj h3{font-size:clamp(26px,7vw,44px)}
+ .art .n text,.art .map text,.art .err text,.art .dep text,.art .refs text{font-size:14.5px}
+}
+.calm .scene{height:auto}.calm .pin{position:relative;height:auto;min-height:0;padding-bottom:0}.calm .steps{display:block}.calm .steps li{opacity:1;visibility:visible;margin-bottom:36px}.calm .art{min-height:420px}.calm .job .pin{padding-top:60px}.calm .proj .pin{padding-block:80px}
+</style>
+<main>
+<section id="work">
+  <article class="scene job w" id="bizcuit" data-draw="bizcuit" data-tone="blue">
+    <div class="pin">
+      <h2 class="we">Work Experience</h2><header><h3>Bizcuit</h3><p>Software Engineer, Dubai. April 2025 to now</p></header>
+      <ol class="steps"><li><b class="lead">Bank payments that start, clear and report back</b></li><li><b>I built Rabobank Commercial Payments end to end.</b><span>Node.js and TypeScript, acting as a third-party payment provider. Scheduled jobs follow each payment’s status.</span></li><li><b>Auditors connect thousands of bank accounts in one go.</b><span>Bulk onboarding sends the connection requests and collects consent automatically.</span></li><li><b>Account data flows from banks to auditing partners.</b><span>I also wrote the due diligence logic that decides eligibility across banks.</span></li><li><b>People hear about it when a bank connection changes.</b><span>A notification engine, added to the older Java and Play service.</span></li><li><b>It all runs on AWS, to PSD2 security standards.</b><span>ECS, Lambda, S3, SQS and EventBridge, defined in SST. I trace production issues through CloudWatch.</span></li></ol>
+      <div class="art" data-scene="bizcuit"></div>
+      <div class="stage" aria-hidden="true"></div>
+      <div class="floor"><span>Node.js, TypeScript, Java with Play, AWS, SST</span></div>
+    </div>
+  </article>
+  <article class="scene job c" id="ivoyant" data-draw="ivoyant" data-tone="green">
+    <div class="pin">
+      <p class="we" aria-hidden="true">Work Experience</p><header><h3>Ivoyant</h3><p>Full Stack Developer, Bengaluru, India. October 2023 to March 2025</p></header>
+      <ol class="steps"><li><b class="lead">The foundation of a workflow editor</b></li><li><b>I laid the UI groundwork for <a href="https://koodisi.com/">Koodisi</a>, Ivoyant’s integration platform.</b><span>Mostly frontend work: the React canvas, and the Workspace, Publish and Deploy screens.</span></li><li><b>Deeply nested data stays readable while you map it.</b><span>React and AG-Grid screens over large datasets.</span></li><li><b>40% fewer crashes, because broken workflows never start.</b><span>A custom rules engine catches errors before anything runs.</span></li><li><b>Move, copy, delete or import a step, and every reference follows.</b><span>Two-way reference tracking keeps schemas fully consistent.</span></li><li><b>Behind the screens, fast APIs for workflows, schemas and workspaces.</b><span>Node.js, TypeScript and Java with Spring Boot.</span></li></ol>
+      <div class="art" data-scene="ivoyant"></div>
+      <div class="stage" aria-hidden="true"></div>
+      <div class="floor"><span>React, AG-Grid, TypeScript, Node.js, Java with Spring Boot</span></div>
+    </div>
+  </article>
+  <article class="scene job b" id="revo" data-draw="revo" data-tone="red">
+    <div class="pin">
+      <p class="we" aria-hidden="true">Work Experience</p><header><h3>Revo Video</h3><p>Junior, then Software Engineer at Borderfree Technologies, remote. January 2022 to September 2023</p></header>
+      <ol class="steps"><li><b class="lead">Shoppable video at a quarter of the cost</b></li><li><b>Infrastructure costs fell 75%.</b><span>I led the move of the database and APIs to event-driven AWS serverless, with Go Lambdas and SQS.</span></li><li><b>Production bugs fell 70%.</b><span>Concurrency controls in Go and Node.js ended the race between two people changing the same thing.</span></li><li><b>Video reached viewers worldwide 50% faster.</b><span>MP4 to HLS conversion on AWS Batch with Docker and ECR, and images in every format from S3 and Lambda.</span></li></ol>
+      <div class="art" data-scene="revo"></div>
+      <div class="stage" aria-hidden="true"></div>
+      <div class="floor"><span>Go, Node.js, AWS Lambda and Batch, SQS, Docker</span></div>
+    </div>
+  </article>
+</section>
+
+<style>
+.note{font-size:15px;color:var(--soft)}.board+.note{margin-top:14px}
+.cmd{display:inline-flex;align-items:center;gap:16px;max-width:100%;margin-top:18px;background:var(--cream);border-radius:16px;padding:6px 6px 6px 20px}
+.cmd code{white-space:nowrap;font:500 clamp(14px,4vw,17px) ui-monospace,Menlo,Consolas,monospace}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,24px)}
+.col{background:var(--cream);border-radius:24px;padding:22px 16px 6px;min-height:clamp(230px,38vh,400px)}
+.col:nth-child(2){background:var(--hot)}
+.col h4{margin:0 6px 16px;font-size:clamp(16px,1.4vw,20px);font-weight:600;line-height:1.2}
+.mr{position:relative;background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;font-size:clamp(14px,1.2vw,17px);line-height:1.35}
+.mr b{display:block;font-weight:600}.mr span{color:var(--soft)}.mr .live{display:block;color:var(--accent);font-weight:600}
+.carve{display:grid;gap:clamp(12px,3vh,32px) clamp(28px,4vw,64px);grid-template-columns:repeat(2,minmax(0,1fr));max-width:calc(100svh*1.45);margin:auto}
+.carve figure{margin:0}.carve figcaption{margin-bottom:8px;font-weight:600}
+.fr{background:#fff;border-radius:4px;aspect-ratio:2}.fr canvas{display:block;height:auto;aspect-ratio:auto}
+.ctl{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 24px;align-items:center;font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:grab;margin:0}
+.chk{display:inline-flex;align-items:center;gap:10px;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--accent);margin:0}
+.rx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,100px);align-items:center}
+.paper{position:relative;background:#fff;padding:32px clamp(24px,3vw,44px) 48px;max-width:400px;width:100%;margin-inline:auto;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}
+.paper div{display:flex;justify-content:space-between;gap:16px;padding:7px 10px;border-radius:8px;transition:background .25s}
+.paper .m{justify-content:center;font:700 28px Gabarito,sans-serif}.paper .d{justify-content:center;margin-bottom:14px}.paper .t{font-weight:700;font-size:20px;margin-top:6px}
+.paper .hi{background:color-mix(in srgb,var(--hot) 32%,#fff)}.scan{position:absolute;left:0;right:0;height:4px;background:var(--accent);z-index:1;opacity:0}
+.json{font:500 clamp(14px,1.45vw,20px)/1.45 ui-monospace,Menlo,Consolas,monospace}
+.json div{padding:8px 0;opacity:0;transform:translateX(-40px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);overflow-wrap:anywhere}.json .in,.calm .json div{opacity:1;transform:none}
+.json .note{font-family:"Instrument Sans",sans-serif;margin-top:12px}
+@media(max-width:820px){.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.col{min-height:0;height:clamp(120px,21svh,260px);overflow:hidden;padding:12px 10px 0;border-radius:18px}.col h4{margin:0 4px 8px}.mr{padding:8px 12px;margin-bottom:6px;font-size:13.5px}.cmd{margin-top:10px}
+.mr.x{display:none}.carve{max-width:none}.carve figcaption{margin-bottom:4px;font-size:15px}.ctl{grid-template-columns:auto minmax(0,1fr);font-size:15px}.ctl .chk{grid-column:1/-1}
+@media(max-width:520px){.carve{grid-template-columns:minmax(0,1fr);max-width:34svh;margin:0}.col{height:18svh}.note{font-size:13px}.board+.note{margin-top:6px}.rx{gap:10px}.paper{padding:10px 14px 18px}.paper div{padding:2px 8px}.paper .d{margin-bottom:0}.json div{padding:2px 8px}.ctl,.mr b+span{display:none}.mr{padding:7px 8px}.col{padding-inline:7px}.mr b{white-space:nowrap;font-size:13px}.steps b{hyphens:none}}
+
+.rx{grid-template-columns:minmax(0,1fr);gap:18px}.paper{padding:16px 18px 24px;max-width:300px;font-size:14.5px}.paper div{padding:3px 8px}.paper .m{font-size:20px}.paper .d{margin-bottom:4px}.paper .t{font-size:17px;margin-top:2px}.json div{padding:3px 8px;font-size:13px}.rx .note{margin-top:4px}}
+</style>
+<section id="projects">
+  <article class="scene proj w" id="pr" data-draw="board" data-tone="navy">
+    <div class="pin">
+      <h2 class="we">Personal Projects</h2>
+      <header><h3>Auto PR Reviewer</h3><div class="cmd"><code id="npx">npx auto-pr-reviewer</code><button class="btn alt" type="button" data-copy="npx">Copy</button></div>
+        <div class="links"><a href="https://www.npmjs.com/package/auto-pr-reviewer">npm</a><a href="https://github.com/tripathi789308/auto-pr-reviewer">Source</a><a href="https://tripathi789308.github.io/auto-pr-reviewer/">Project site</a></div></header>
+      <ol class="steps"><li><b>Every GitLab review request on one local board, synced every three minutes.</b></li><li><b>The Jira ticket is summarised next to the change, so you know what it should do.</b></li><li><b>Claude Code reviews it in the background, from business logic to security.</b></li><li><b>Findings sit on the exact line, ready to post. Your tokens never leave your machine.</b></li></ol>
+      <div class="work big-in"><div class="board" id="board"><div class="col"><h4>To review</h4></div><div class="col"><h4>AI reviewing</h4></div><div class="col"><h4>Ready for you</h4></div><div class="col"><h4>Done</h4></div></div><p class="note">Simplified board, sample merge requests.</p></div>
+      <div class="stage" aria-hidden="true"></div>
+    </div>
+  </article>
+  <article class="scene proj c" id="seam" data-draw="seam" data-tone="navy">
+    <div class="pin">
+      <p class="we" aria-hidden="true">Personal Projects</p>
+      <header><h3>Seam Carving Image Engine</h3><div class="links"><a href="https://github.com/tripathi789308/seam-carving">Source</a></div></header>
+      <ol class="steps"><li><b>Ordinary resizing squashes everything in the picture.</b></li><li><b>Seam carving removes the least important path of pixels, again and again, so the subject keeps its shape.</b></li><li><b>Built in Python and Django with dynamic programming. It can also enlarge images and remove objects.</b></li></ol>
+      <div class="work big-in"><div class="carve" id="carve"><figure><figcaption>Seam carved</figcaption><div class="fr"><canvas id="cv"></canvas></div></figure><figure><figcaption>Squashed</figcaption><div class="fr"><canvas id="sq"></canvas></div></figure>
+      <div class="ctl"><label for="w">Width</label><input id="w" type="range" min="50" max="100" value="100"><label class="chk" for="sm"><input id="sm" type="checkbox" checked>Show next seams</label></div></div></div>
+      <div class="stage" aria-hidden="true"></div>
+    </div>
+  </article>
+  <article class="scene proj b" id="receipt" data-draw="receipt" data-tone="navy">
+    <div class="pin">
+      <p class="we" aria-hidden="true">Personal Projects</p>
+      <header><h3>Receipt Extractor</h3></header>
+      <ol class="steps"><li><b>Photograph a receipt, get clean JSON.</b></li><li><b>Qwen3-VL reads it on your own machine through Ollama, so receipts stay private.</b></li><li><b>Django REST Framework and React, tested on real scans. Next: a personal finance hub.</b></li></ol>
+      <div class="work big-in"><div class="rx" id="rx">
+      <div class="paper"><i class="scan"></i>
+        <div class="m" data-k="m">Marina Coffee</div><div class="d" data-k="d">14 Dec 2026</div>
+        <div data-k="i"><span>2 Flat white</span><span>36.00</span></div><div data-k="i"><span>1 Date cake</span><span>22.00</span></div>
+        <div data-k="x"><span>VAT 5%</span><span>2.90</span></div><div class="t" data-k="t"><span>Total AED</span><span>60.90</span></div>
+      </div>
+      <div class="json"><div data-k="m">"merchant": "Marina Coffee"</div><div data-k="d">"date": "2026-12-14"</div><div data-k="i">"items": [["Flat white", 2, 36.00], ["Date cake", 1, 22.00]]</div><div data-k="x">"tax": 2.90</div><div data-k="t">"total": 60.90</div><p class="note">Sample receipt.</p></div>
+    </div></div>
+      <div class="stage" aria-hidden="true"></div>
+    </div>
+  </article>
+<style>
+#more{position:relative;overflow:hidden;background:var(--white);padding:var(--air) var(--gut);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:80px clamp(40px,7vw,120px)}
+#more article{position:relative;z-index:2}
+#more h3{font-size:clamp(32px,4vw,60px);margin-bottom:20px}#more p{margin-bottom:14px;font-size:clamp(18px,1.6vw,24px);line-height:1.45}
+@media(max-width:820px){#more{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="more" data-tone="navy">
+  <div class="stage" aria-hidden="true"></div>
+  <article data-in><h3>KYC System</h3><p>Identity checks with three roles. People submit a form and follow its status; admins approve or reject. React, Express, Prisma, PostgreSQL and Docker.</p><div class="links"><a href="https://github.com/tripathi789308/kyc-system">Source</a></div></article>
+  <article data-in><h3>SuperApp</h3><p>Five small React apps in one monorepo, from a Sudoku game to a file manager built on a tree, linked with custom Craco plugins.</p><div class="links"><a href="https://superapp-main-app.vercel.app">Open the app</a><a href="https://github.com/tripathi789308/superapp">Source</a></div></article>
+</div>
+</section>
+
+<style>
+#skills{padding:var(--air) var(--gut);background:var(--cream)}
+#skills dl{margin:clamp(56px,8vw,120px) 0 0;display:grid;gap:clamp(44px,5.4vw,80px)}
+#skills dl>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:10px 32px;align-items:baseline}
+dt{color:var(--soft)}
+dd{margin:0;display:flex;flex-wrap:wrap;gap:.35em 1.15em;font:600 clamp(22px,2.7vw,36px)/1.25 Gabarito,sans-serif}
+dd span{display:inline-flex;align-items:center;gap:.4em}
+dd svg{width:.82em;height:.82em;flex:none}
+@media(max-width:820px){#skills dl>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="skills">
+  <h2 data-in>What I work with</h2>
+  <dl id="sk"></dl>
+</section>
+</main>
+
+<style>
+#contact{background:var(--accent);color:#fff;padding:var(--air) var(--gut) 40px;min-height:100svh;display:flex;flex-direction:column}
+#contact h2{max-width:14em}
+#contact>p{margin-top:24px;font-size:19px}
+.mail{display:block;width:fit-content;max-width:100%;margin:clamp(48px,7vw,100px) 0 32px;font:700 clamp(25px,8.3vw,112px)/1.1 Gabarito,sans-serif;text-decoration-color:rgba(255,255,255,.5);text-decoration-thickness:.06em;text-underline-offset:.14em;white-space:nowrap}
+footer{margin-top:auto;padding-top:80px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;color:rgba(255,255,255,.85);font-size:15px}
+#contact .btn{background:#fff;color:var(--accent)}#contact .btn:hover{background:var(--cream)}
+</style>
+<section id="contact">
+  <h2 data-in="stay">Need someone to build the backend?</h2>
+  <p data-in="stay">Email is the quickest way to reach me. <span id="now">I work from Dubai and India.</span></p>
+  <a data-in="stay" class="mail" id="mail" href="mailto:shivam21.t@gmail.com">shivam21.t@gmail.com</a>
+  <div class="links"><button class="btn" type="button" data-copy="mail">Copy email</button><a href="https://www.linkedin.com/in/tripathi789308/">LinkedIn</a><a href="https://github.com/tripathi789308">GitHub</a></div>
+  <footer><span>Shivam Tiwari, Dubai and India.</span><a href="#top">Back to top</a></footer>
+</section>
+
+<script src="matter.min.js"></script>
+<script src="icons.js"></script>
+<script src="scenes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
