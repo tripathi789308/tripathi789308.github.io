@@ -30,51 +30,37 @@ const SK=[
 $('#sk').innerHTML=SK.map(([g,...s])=>`<div data-in><dt>${g}</dt><dd>${s.map(([n,k,c])=>`<span>${k?svg(k,c):''}${n}</span>`).join('')}</dd></div>`).join('');
 
 
-/* ---------- seam carving: forward energy with dynamic programming ---------- */
+/* ---------- seam carving: the same engine as tripathi789308.github.io/seam-carving ---------- */
 let carveTo=()=>{};
 {
-const W=560,H=280,MAX=W/2,src=document.createElement('canvas');src.width=W;src.height=H;
-const c=src.getContext('2d',{willReadFrequently:true});
-const shape=(f,...p)=>{c.fillStyle=f;c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.fill()};
-const disc=(f,x,y,r)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
-c.fillStyle='#fbf7ee';c.fillRect(0,0,W,H);
-disc('#ead3a0',300,70,30);
-c.fillStyle='#b9cdf0';c.fillRect(0,170,W,60);c.fillStyle='#ece2d0';c.fillRect(0,228,W,52);
-/* boat */
-shape('#1f3468',112,52,112,160,46,160);shape('#f2a81d',120,72,120,160,162,160);c.fillStyle='#241f18';c.fillRect(113,44,5,128);shape('#241f18',40,170,178,170,158,196,60,196);
-/* palm */
-c.strokeStyle='#8a6f49';c.lineWidth=11;c.beginPath();c.moveTo(452,250);c.quadraticCurveTo(470,170,452,104);c.stroke();
-c.strokeStyle='#3f7d4e';c.lineWidth=10;c.lineCap='round';for(const[x,y]of[[392,96],[398,132],[430,62],[482,60],[512,94],[508,132]]){c.beginPath();c.moveTo(452,104);c.quadraticCurveTo((452+x)/2,Math.min(y,104)-22,x,y);c.stroke()}
-/* ball */
-disc('#fff',372,246,17);c.fillStyle='#bf3326';c.beginPath();c.moveTo(372,246);c.arc(372,246,17,-.4,.75);c.fill();c.beginPath();c.moveTo(372,246);c.arc(372,246,17,2.7,3.9);c.fill();
-const img=c.getImageData(0,0,W,H),px=img.data,rank=new Uint16Array(W*H).fill(9999);
-const lum=new Float32Array(W*H);for(let i=0;i<W*H;i++)lum[i]=px[i*4]*.3+px[i*4+1]*.59+px[i*4+2]*.11;
-const cols=new Int32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)cols[y*W+x]=x; // original column of each remaining pixel
-const g=lum.slice(),M=new Float32Array(W*H),P=new Int8Array(W*H);let w=W,n=0;
-const seam=()=>{
-  for(let x=0;x<w;x++)M[x]=0;
-  for(let y=1;y<H;y++){const r=y*W,q=r-W;for(let x=0;x<w;x++){
-    const l=g[r+(x?x-1:x)],rt=g[r+(x<w-1?x+1:x)],u=g[q+x],cu=Math.abs(rt-l)+(x==0||x==w-1?.6:0);
-    let b=M[q+x]+cu,p=0;
-    if(x){const v=M[q+x-1]+cu+Math.abs(u-l)+.01;if(v<b){b=v;p=-1}}
-    if(x<w-1){const v=M[q+x+1]+cu+Math.abs(u-rt)+.01;if(v<b){b=v;p=1}}
-    M[r+x]=b;P[r+x]=p}}
-  let x=0,b=1e18;const r=(H-1)*W;for(let i=0;i<w;i++)if(M[r+i]<b){b=M[r+i];x=i}
-  for(let y=H-1;y>=0;y--){const o=y*W;rank[o+cols[o+x]]=n;const p=P[o+x];
-    g.copyWithin(o+x,o+x+1,o+w);cols.copyWithin(o+x,o+x+1,o+w);x+=p}
-  w--;n++};
-const cv=$('#cv'),sq=$('#sq'),R=$('#w'),S=$('#sm');sq.width=W;sq.height=H;sq.getContext('2d').drawImage(src,0,0);
+const W=640,H=320,MIN=60,MAX=W*(100-MIN)/100,cv=$('#cv'),sq=$('#sq'),R=$('#w'),S=$('#sm'),pic=new Image();
+let px=null,gray=null,order=null,want=100,cost=false;
+const rgb=(p,r,g,b)=>255<<24|b<<16|g<<8|r;
+// pale where a removed pixel would leave no visible join, navy where it would show
+const RAMP=new Uint32Array(256).map((_,i)=>{const t=i/255,m=(a,b)=>a+(b-a)*t|0;return rgb(0,m(252,31),m(248,52),m(238,104))});
+const YELLOW=rgb(0,255,229,0),SAFFRON=rgb(0,230,130,0);
 const draw=()=>{
-  const k=Math.min(n,Math.round(W*(1-R.value/100))),tw=W-k;cv.width=tw;cv.height=H;
-  const o=new ImageData(tw,H),d=o.data;let j=0;
-  for(let i=0;i<W*H;i++)if(rank[i]>=k){const s=S.checked&&rank[i]<k+36&&rank[i]%3==0;d[j]=s?31:px[i*4];d[j+1]=s?52:px[i*4+1];d[j+2]=s?104:px[i*4+2];d[j+3]=255;j+=4}
-  cv.getContext('2d').putImageData(o,0,0);cv.style.width=tw/W*100+'%';
-  sq.style.width=tw/W*100+'%';sq.style.aspectRatio=tw+'/'+H;R.setAttribute('aria-valuetext',Math.round(tw/W*100)+'% of the original width')};
-R.oninput=()=>{draw()};S.onchange=draw;draw();
-let ready=false,want=100;
-const work=()=>{const t=performance.now();while(n<MAX&&performance.now()-t<9)seam();if(n<MAX)setTimeout(work,6);else{ready=true;R.value=want;draw()}};
-setTimeout(work,calm?0:2500);
-carveTo=v=>{v=Math.round(v*2)/2;if(v==want)return;want=v;if(ready){R.value=v;draw()}};
+  if(!px)return;
+  const k=order?Math.round(W*(1-R.value/100)):0,w=W-k,out=new Uint32Array(w*H),g=cost?new Uint8Array(w*H):null,next=order&&S.checked?k+24:0;
+  let j=0;
+  for(let i=0;i<W*H;i++)if(!order||order[i]>=k){out[j]=px[i];if(g)g[j]=gray[i];if(order&&order[i]<next&&order[i]%4==0)out[j]=1;j++}
+  if(g)for(let y=0,i=0;y<H;y++)for(let x=0;x<w;x++,i++)if(out[i]!=1)out[i]=RAMP[Math.min(255,Math.sqrt(Math.abs(g[x<w-1?i+1:i]-g[x?i-1:i])/110)*255|0)];
+  for(let i=0;i<out.length;i++)if(out[i]==1)out[i]=cost?SAFFRON:YELLOW;
+  cv.width=w;cv.height=H;cv.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(out.buffer),w,H),0,0);
+  cv.style.width=sq.style.width=w/W*100+'%';sq.style.aspectRatio=w+'/'+H;
+  R.setAttribute('aria-valuetext',Math.round(w/W*100)+'% of the original width')};
+const found=o=>{order=o;R.value=want;draw()};
+pic.onload=()=>{
+  sq.width=W;sq.height=H;const c=sq.getContext('2d',{willReadFrequently:true});c.drawImage(pic,0,0);
+  const rgba=c.getImageData(0,0,W,H).data,job={rgba,w:W,h:H,axis:'x',count:MAX};
+  px=new Uint32Array(rgba.slice().buffer);gray=new Uint8Array(W*H).map((_,i)=>rgba[i*4]*.299+rgba[i*4+1]*.587+rgba[i*4+2]*.114);draw();
+  const here=()=>found(seamEngine().run(job).order);
+  try{const w=new Worker(URL.createObjectURL(new Blob([`(${seamEngine})()`],{type:'text/javascript'})));
+    w.onmessage=({data})=>{if(data.order){found(data.order);w.terminate()}};w.onerror=e=>{e.preventDefault();here()};w.postMessage({id:1,job})}
+  catch{here()}};
+pic.src=CAMELS;
+R.oninput=S.onchange=draw;
+carveTo=(v,map)=>{v=Math.round(v*4)/4;if(v==want&&map==cost)return;if(v!=want){want=v;if(order)R.value=v}cost=map;$('#cvt').textContent=map?'How visible each join would be':'Seam carved';draw()};
 }
 
 /* ---------- Auto PR Reviewer: cards move as you scroll ---------- */
@@ -122,6 +108,9 @@ const T=[ // key or text, shape, colour, glyph colour, name, where I used it
  ['sst','sq','#e27152','#fff','SST','Defines our AWS setup at Bizcuit as code.'],
  ['λ','sq','#ff9900','#fff','Lambda','Serverless functions at Bizcuit, and all of Revo Video’s APIs in Go.'],
  ['express','c','#fff','#241f18','Express','The API of my KYC System project.'],
+ ['numpy','sq','#013243','#fff','NumPy','The arrays behind my seam carving project.'],
+ ['opencv','c','#fff','#5c3ee8','OpenCV','Reads and filters the photos in my seam carving project.'],
+ ['streamlit','sq','#fff','#ff4b4b','Streamlit','The Python interface of my seam carving project.'],
  ['jira','sq','#0052cc','#fff','Jira','Auto PR Reviewer summarises its tickets.'],
  ['AG-Grid','pill','#fff','#241f18','AG-Grid','Large, deeply nested data in the Ivoyant editor.']];
 
@@ -194,7 +183,7 @@ const heroHomes=(W,H,b)=>{
 /* Where each logo is used. A logo drops out of a section when a later one in the same group uses it too,
    and stays in the last one. AWS skips Ivoyant, so there it only passes through. */
 const WORK=[['node','ts','java','AWS','λ','sst','€'],['AG-Grid','react','ts','node','spring','java'],['go','node','AWS','λ','docker']];
-const OWN=[['node','gitlab','claude','npm','jira'],['python','django'],['python','django','react','ollama'],['react','ts','node','express','pg','docker']];
+const OWN=[['node','gitlab','claude','npm','jira'],['python','numpy','opencv','streamlit','django'],['python','django','react','ollama'],['react','ts','node','express','pg','docker']];
 const line=(n,y1,y2)=>[...Array(n)].map((_,i)=>[(i+.5)/n,i%2?y1:y2]);
 const atWork=W=>W<=820?line(7,.825,.88):[[.09,.79],[.28,.82],[.458,.75],[.68,.85],[.95,.8],[.458,.34],[.9,.17]];
 const atOwn=(W,H)=>W<=820?(W<560?[[.7,90],[.82,86],[.94,92],[.79,130],[.93,132]]:[[.58,96],[.68,90],[.78,98],[.88,90],[.96,100]]).map(([x,y])=>[x,y/H]):[[.56,.145],[.7,.125],[.83,.15],[.945,.125],[.97,.47]];
@@ -209,7 +198,7 @@ const passing=l=>l.i<1?[]:[...new Set(l.g.slice(0,l.i).flat())].filter(k=>!l.key
 /* ---------- scenes that stay on screen while you scroll through them ---------- */
 for(const h of $$('[data-scene]')){const S=SCENES[h.dataset.scene];h.innerHTML=`<svg viewBox="${S.box}" role="img" aria-label="${S.label}">${S.svg()}</svg>`;S.init(h.firstChild)}
 const DRAW={bizcuit:s=>SCENES.bizcuit.draw(s),ivoyant:s=>SCENES.ivoyant.draw(s),revo:s=>SCENES.revo.draw(s),
-  board,seam:s=>carveTo(100-50*ease((s-.35)/2.2)),receipt};
+  board,seam:s=>carveTo(100-38*ease((s-.3)/1.5),s>2&&s<3),receipt};
 const scenes=$$('.scene').map(e=>({e,steps:$$('.steps>li',e),draw:DRAW[e.dataset.draw],s:-1,big:$('.big-in',e)}));
 scenes.forEach(c=>c.e.style.setProperty('--n',c.steps.length));
 const words=c=>c.steps.forEach((li,i)=>{const n=c.steps.length,a=i?seg(c.s,i-.02,i+.2):1,b=i<n-1?seg(c.s,i+.8,i+.98):0,o=a*(1-b);
@@ -240,7 +229,7 @@ const fallThrough=vh=>levels.forEach(l=>{
 
 if(calm){
   document.documentElement.classList.add('calm');
-  const END={bizcuit:1.45,ivoyant:1.7,revo:.7,board:2.6,seam:3,receipt:3};
+  const END={bizcuit:1.45,ivoyant:1.7,revo:.7,board:2.6,seam:1.8,receipt:3};
   scenes.forEach(c=>c.draw(END[c.e.dataset.draw]));
   document.fonts.load('800 100px Gabarito','Shivam').finally(()=>levels.forEach(l=>{l.p.ground();l.keys.forEach((k,i)=>l.p.add(k,i));l.p.settle()}));
 }else{

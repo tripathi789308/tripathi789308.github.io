@@ -95,6 +95,7 @@ nav .btn{min-height:40px;padding:0 20px}nav .btn:hover,nav .btn[aria-current]{co
 [data-tone=red]{--cream:#fcf7f1;--beige:#f1e4d7;--sand:#dcc6b1;--line:#e9dac9;--accent:#8c1c3f;--deep:#68122d;--ink:#2a1a1c;--coin:#2a1a1c}
 [data-tone=navy]{--cream:#fcf8ee;--beige:#f1e6cf;--sand:#dfcda6;--line:#e9dcc0;--accent:#1f3468;--deep:#15244a;--ink:#171d2e;--coin:#f2a81d;--hot:#f2a81d}
 .proj .links a,#more .links a{text-decoration-color:var(--hot);text-decoration-thickness:3px}
+.proj .links .btn{text-decoration:none;min-height:44px}.carve .note{grid-column:1/-1;max-width:none}
 .proj .btn.alt{background:var(--hot)}.proj .btn.alt:hover{background:#dd9510}
 nav a{transition:color .3s,background .3s}
 /* a scene is tall; its .pin stays on screen while you scroll through its steps */
@@ -202,8 +203,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:grab;
 .json div{padding:8px 0;opacity:0;transform:translateX(-40px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);overflow-wrap:anywhere}.json .in,.calm .json div{opacity:1;transform:none}
 .json .note{font-family:"Instrument Sans",sans-serif;margin-top:12px}
 @media(max-width:820px){.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.col{min-height:0;height:clamp(120px,21svh,260px);overflow:hidden;padding:12px 10px 0;border-radius:18px}.col h4{margin:0 4px 8px}.mr{padding:8px 12px;margin-bottom:6px;font-size:13.5px}.cmd{margin-top:10px}
-.mr.x{display:none}.carve{max-width:none}.carve figcaption{margin-bottom:4px;font-size:15px}.ctl{grid-template-columns:auto minmax(0,1fr);font-size:15px}.ctl .chk{grid-column:1/-1}
-@media(max-width:520px){.carve{grid-template-columns:minmax(0,1fr);max-width:34svh;margin:0}.col{height:18svh}.note{font-size:13px}.board+.note{margin-top:6px}.rx{gap:10px}.paper{padding:10px 14px 18px}.paper div{padding:2px 8px}.paper .d{margin-bottom:0}.json div{padding:2px 8px}.ctl,.mr b+span{display:none}.mr{padding:7px 8px}.col{padding-inline:7px}.mr b{white-space:nowrap;font-size:13px}.steps b{hyphens:none}}
+.mr.x{display:none}.carve{max-width:none}.carve{gap:10px 20px}.carve figcaption{margin-bottom:3px;font-size:15px}.ctl{grid-template-columns:auto minmax(0,1fr);font-size:15px}.ctl .chk{grid-column:1/-1}
+@media(max-width:520px){.carve{grid-template-columns:minmax(0,1fr);margin:0}.carve figure{max-width:34svh}.col{height:18svh}.note{font-size:13px}.board+.note{margin-top:6px}.rx{gap:10px}.paper{padding:10px 14px 18px}.paper div{padding:2px 8px}.paper .d{margin-bottom:0}.json div{padding:2px 8px}.ctl,.mr b+span{display:none}.mr{padding:7px 8px}.col{padding-inline:7px}.mr b{white-space:nowrap;font-size:13px}.steps b{hyphens:none}}
 
 .rx{grid-template-columns:minmax(0,1fr);gap:18px}.paper{padding:16px 18px 24px;max-width:300px;font-size:14.5px}.paper div{padding:3px 8px}.paper .m{font-size:20px}.paper .d{margin-bottom:4px}.paper .t{font-size:17px;margin-top:2px}.json div{padding:3px 8px;font-size:13px}.rx .note{margin-top:4px}}
 </style>
@@ -221,10 +222,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:grab;
   <article class="scene proj c" id="seam" data-draw="seam" data-tone="navy">
     <div class="pin">
       <p class="we" aria-hidden="true">Personal Projects</p>
-      <header><h3>Seam Carving Image Engine</h3><div class="links"><a href="https://github.com/tripathi789308/seam-carving">Source</a></div></header>
-      <ol class="steps"><li><b>Ordinary resizing squashes everything in the picture.</b></li><li><b>Seam carving removes the least important path of pixels, again and again, so the subject keeps its shape.</b></li><li><b>Built in Python and Django with dynamic programming. It can also enlarge images and remove objects.</b></li></ol>
-      <div class="work big-in"><div class="carve" id="carve"><figure><figcaption>Seam carved</figcaption><div class="fr"><canvas id="cv"></canvas></div></figure><figure><figcaption>Squashed</figcaption><div class="fr"><canvas id="sq"></canvas></div></figure>
-      <div class="ctl"><label for="w">Width</label><input id="w" type="range" min="50" max="100" value="100"><label class="chk" for="sm"><input id="sm" type="checkbox" checked>Show next seams</label></div></div></div>
+      <header><h3>Seam Carving</h3><div class="links"><a class="btn" href="https://tripathi789308.github.io/seam-carving/">Try it on your photo</a><a href="https://github.com/tripathi789308/seam-carving">Source</a></div></header>
+      <ol class="steps"><li><b>Make a photo narrower the usual way and everything in it gets squashed.</b></li><li><b>Seam carving removes the least noticeable path of pixels, again and again, so the camels keep their shape.</b></li><li><b>Dynamic programming finds each path, by scoring how visible the join would be if a pixel went.</b></li><li><b>It has its own site now. Resize your own photo, keep or erase parts of it, and step through the code.</b></li></ol>
+      <div class="work big-in"><div class="carve" id="carve"><figure><figcaption id="cvt">Seam carved</figcaption><div class="fr"><canvas id="cv"></canvas></div></figure><figure><figcaption>Squashed</figcaption><div class="fr"><canvas id="sq"></canvas></div></figure>
+      <div class="ctl"><label for="w">Width</label><input id="w" type="range" min="60" max="100" step="0.25" value="100"><label class="chk" for="sm"><input id="sm" type="checkbox" checked>Show next seams</label></div>
+      <p class="note">Python with NumPy and OpenCV, on Streamlit and Django. This demo runs in JavaScript. Photo: Wolfgang Hasselmann, Unsplash.</p></div></div>
       <div class="stage" aria-hidden="true"></div>
     </div>
   </article>
@@ -292,6 +294,8 @@ footer{margin-top:auto;padding-top:80px;display:flex;flex-wrap:wrap;gap:10px 40p
 <script src="matter.min.js"></script>
 <script src="icons.js"></script>
 <script src="scenes.js"></script>
+<script src="engine.js"></script>
+<script src="camels.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
